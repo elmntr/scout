@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>Scout Analytics</title>
+<style>
+        body {
+            background-color: #fbf9f4;
+            color: #1b1c19;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-grid-line {
+            stroke: #E4E0D8;
+            stroke-width: 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E4E0D8;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#882000",
+                        "surface-container": "#f0eee9",
+                        "surface": "#FFFFFF",
+                        "on-secondary-fixed": "#1d1b17",
+                        "on-primary-fixed": "#3b0900",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#b22c00",
+                        "on-surface": "#1b1c19",
+                        "secondary-fixed-dim": "#cbc6bf",
+                        "inverse-primary": "#ffb5a1",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#eae8e3",
+                        "secondary": "#615e59",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-secondary-fixed-variant": "#494641",
+                        "primary": "#b22c00",
+                        "on-primary-container": "#581100",
+                        "background": "#fbf9f4",
+                        "surface-container-low": "#f5f3ee",
+                        "on-surface-variant": "#5b413a",
+                        "warning": "#B87020",
+                        "surface-variant": "#e4e2dd",
+                        "border-muted": "#EDE9E3",
+                        "danger": "#C23B3B",
+                        "surface-bright": "#fbf9f4",
+                        "tertiary-container": "#98928d",
+                        "on-background": "#1b1c19",
+                        "outline": "#8f7068",
+                        "secondary-container": "#e5dfd8",
+                        "surface-dim": "#dbdad5",
+                        "border": "#E4E0D8",
+                        "positive": "#2D7A4A",
+                        "secondary-fixed": "#e8e1db",
+                        "accent-hover": "#E84D20",
+                        "tertiary-fixed-dim": "#ccc5bf",
+                        "accent-light": "#FFF0EB",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#66625d",
+                        "outline-variant": "#e3beb5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "accent-text": "#C73D18",
+                        "primary-container": "#ff5c2e",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-muted": "#F0EDE8",
+                        "tertiary": "#625e59",
+                        "cat-work": "#2A4A7A",
+                        "on-tertiary-fixed-variant": "#4a4642",
+                        "primary-fixed": "#ffdbd1",
+                        "on-tertiary-container": "#2f2b27",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#30312e",
+                        "text-ghost": "#CCC8C2",
+                        "cat-promo": "#7A5020",
+                        "on-tertiary": "#ffffff",
+                        "cat-social": "#5A3A7A",
+                        "tertiary-fixed": "#e8e1db",
+                        "primary-fixed-dim": "#ffb5a1",
+                        "on-tertiary-fixed": "#1e1b18",
+                        "cat-finance": "#2A6A4A",
+                        "text-muted": "#B0AAA3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "sidebar-width": "240px",
+                        "content-max-width": "960px",
+                        "margin-page": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["DM Sans"],
+                        "data-label": ["DM Mono"],
+                        "data-metric": ["DM Mono"],
+                        "display-lg": ["DM Sans"],
+                        "page-label": ["DM Sans"],
+                        "body-main": ["DM Sans"],
+                        "headline-sm": ["DM Sans"],
+                        "body-bold": ["DM Sans"],
+                        "data-value": ["DM Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "data-label": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "data-metric": ["36px", {"lineHeight": "44px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "page-label": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-main": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "data-value": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-main text-on-surface">
+<!-- Shared SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-border bg-background flex flex-col justify-between py-margin-page">
+<div>
+<!-- Header/Logo -->
+<div class="px-6 mb-stack-lg flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<img alt="Scout Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNKGtgbIpU9hTUTfFIrAZGxkSVtOBaMLTyXkuYQrkfP4M3pd5vJQ9kLmAZu9l6DkhLIDwo0SBvwFy6u-ZSReP2qmOsR2aV7rS8b4ZV5n-quin7gQShWbFANtORprH84FI6MVX0yDpR7oUnxaw5sbisowLWMxIgGzL84kVzFGZnUiDJMLhqsMXz_FZlpuoZZ8rlbICNK45Vss2ci4UuQbEnLTDvjVhtFmSG6mYQhiReo1K0XY1_W9JB8QXV3KpKJ0ZZKhMjb__oO3rq"/>
+</div>
+<div>
+<h1 class="font-body-bold text-[15px] text-on-surface">Scout</h1>
+<p class="font-data-value text-[10px] text-secondary leading-tight">Automation Assistant</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-secondary font-body-main px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-body-main">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-secondary font-body-main px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="list_alt">list_alt</span>
+<span class="text-body-main">Log</span>
+</a>
+<a class="flex items-center gap-3 border-l-2 border-primary text-on-surface font-body-bold bg-surface-container-low px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="text-body-main">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-secondary font-body-main px-4 py-3 hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-body-main">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer -->
+<div class="px-4">
+<div class="flex items-center gap-2 p-3 bg-surface-container-low rounded-lg border border-border">
+<span class="material-symbols-outlined text-positive text-[16px]" data-icon="radio_button_checked">radio_button_checked</span>
+<span class="font-data-value text-[11px] text-secondary truncate">Running: user@email.com</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="h-16 flex items-center justify-between px-margin-page sticky top-0 bg-background/80 backdrop-blur-sm z-10">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Efficiency Analytics</h2>
+<!-- Time Range Pills -->
+<div class="flex bg-surface-muted p-1 rounded-lg border border-border">
+<button class="px-3 py-1 font-data-label text-[11px] rounded transition-colors text-on-surface-variant hover:bg-surface">7d</button>
+<button class="px-3 py-1 font-data-label text-[11px] rounded bg-surface shadow-sm text-on-surface font-bold">30d</button>
+<button class="px-3 py-1 font-data-label text-[11px] rounded transition-colors text-on-surface-variant hover:bg-surface">90d</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="max-w-[960px] mx-auto w-full px-margin-page pb-margin-page">
+<!-- Hero Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-stack-md mb-stack-lg">
+<div class="bg-surface p-stack-md border border-border flex flex-col gap-1">
+<span class="font-data-label text-data-label text-text-muted uppercase tracking-wider">Total Time Saved</span>
+<div class="flex items-baseline gap-2">
+<span class="font-data-metric text-data-metric text-primary">14.2</span>
+<span class="font-data-value text-data-value text-secondary">hours</span>
+</div>
+</div>
+<div class="bg-surface p-stack-md border border-border flex flex-col gap-1">
+<span class="font-data-label text-data-label text-text-muted uppercase tracking-wider">Actions Automated</span>
+<div class="flex items-baseline gap-2">
+<span class="font-data-metric text-data-metric text-on-surface">1,204</span>
+<span class="font-data-value text-data-value text-positive">↑ 12%</span>
+</div>
+</div>
+<div class="bg-surface p-stack-md border border-border flex flex-col gap-1">
+<span class="font-data-label text-data-label text-text-muted uppercase tracking-wider">Avg. Response Time</span>
+<div class="flex items-baseline gap-2">
+<span class="font-data-metric text-data-metric text-on-surface">2.4</span>
+<span class="font-data-value text-data-value text-secondary">mins</span>
+</div>
+</div>
+</div>
+<!-- Main Charts Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Scout's Time Saved Line Chart -->
+<div class="col-span-12 lg:col-span-8 bg-surface border border-border flex flex-col overflow-hidden">
+<div class="p-6 border-b border-border">
+<h3 class="font-medium text-[13px] text-on-surface">Scout's Time Saved</h3>
+<p class="font-body-main text-[12px] text-secondary">Cumulative hours regained through inbox triage and drafting.</p>
+</div>
+<div class="relative p-6 h-[320px] bg-transparent overflow-hidden">
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 px-6 py-6 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-border h-0 w-full"></div>
+<div class="border-b border-border h-0 w-full"></div>
+<div class="border-b border-border h-0 w-full"></div>
+<div class="border-b border-border h-0 w-full"></div>
+<div class="border-b border-border h-0 w-full"></div>
+</div>
+<!-- Chart Vector Visualization -->
+<div class="relative w-full h-full">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 240">
+<polyline fill="none" points="0,200 100,180 200,190 300,140 400,110 500,120 600,60 700,40 800,30" stroke="#FF5C2E" stroke-width="2"></polyline>
+<path d="M0,200 L100,180 L200,190 L300,140 L400,110 L500,120 L600,60 L700,40 L800,30 V240 H0 Z" fill="#FF5C2E" fill-opacity="0.05"></path>
+</svg>
+<!-- Hover State Mockup Tooltip -->
+<div class="absolute top-[30px] left-[70%] transform -translate-x-1/2 -translate-y-full mb-4">
+<div class="bg-white border border-border p-2 min-w-[100px] z-20">
+<div class="font-data-label text-[10px] text-text-muted mb-1">MAY 24, 2024</div>
+<div class="font-data-value text-[13px] text-on-surface">12.8 Hours</div>
+</div>
+<div class="w-px h-32 bg-primary mx-auto"></div>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between mt-4">
+<span class="font-data-label text-[11px] text-text-muted">MAY 01</span>
+<span class="font-data-label text-[11px] text-text-muted">MAY 08</span>
+<span class="font-data-label text-[11px] text-text-muted">MAY 15</span>
+<span class="font-data-label text-[11px] text-text-muted">MAY 22</span>
+<span class="font-data-label text-[11px] text-text-muted">MAY 29</span>
+</div>
+</div>
+</div>
+<!-- Priority Distribution Donut / Bar -->
+<div class="col-span-12 lg:col-span-4 bg-surface border border-border flex flex-col">
+<div class="p-6 border-b border-border">
+<h3 class="font-medium text-[13px] text-on-surface">Priority Distribution</h3>
+<p class="font-body-main text-[12px] text-secondary">Categorization accuracy across active threads.</p>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-center">
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-data-label text-[11px] text-on-surface">High Priority (Action Req.)</span>
+<span class="font-data-value text-[13px]">42%</span>
+</div>
+<div class="h-2 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary" style="width: 42%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-data-label text-[11px] text-on-surface">Medium (Follow-up)</span>
+<span class="font-data-value text-[13px]">31%</span>
+</div>
+<div class="h-2 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-on-surface-variant" style="width: 31%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-data-label text-[11px] text-on-surface">Low (FYI Only)</span>
+<span class="font-data-value text-[13px]">27%</span>
+</div>
+<div class="h-2 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-text-ghost" style="width: 27%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 pt-0 mt-auto">
+<div class="bg-surface-container-low p-3 border border-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-positive text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-data-value text-[12px]">Scout predicted 94% of these correctly.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Type Breakdown -->
+<div class="col-span-12 bg-surface border border-border overflow-hidden">
+<div class="p-6 border-b border-border flex items-center justify-between">
+<div>
+<h3 class="font-medium text-[13px] text-on-surface">Activity Breakdown</h3>
+<p class="font-body-main text-[12px] text-secondary">Frequency of tasks handled by Scout's core engine.</p>
+</div>
+<button class="text-primary font-page-label text-[11px] uppercase tracking-widest flex items-center gap-1 hover:underline">
+                            Export CSV <span class="material-symbols-outlined text-[14px]" data-icon="download">download</span>
+</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-3 font-data-label text-[11px] text-text-muted border-b border-border">CATEGORY</th>
+<th class="px-6 py-3 font-data-label text-[11px] text-text-muted border-b border-border">VOLUME</th>
+<th class="px-6 py-3 font-data-label text-[11px] text-text-muted border-b border-border">ACCURACY</th>
+<th class="px-6 py-3 font-data-label text-[11px] text-text-muted border-b border-border">TIME SAVED</th>
+<th class="px-6 py-3 font-data-label text-[11px] text-text-muted border-b border-border">TREND</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-bold text-[13px]">Email Drafting</td>
+<td class="px-6 py-4 font-data-value text-[13px]">412 threads</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-positive/10 text-positive font-data-label text-[10px] rounded">96%</span>
+</td>
+<td class="px-6 py-4 font-data-value text-[13px]">8.2 hrs</td>
+<td class="px-6 py-4 text-positive"><span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-bold text-[13px]">Calendar Triage</td>
+<td class="px-6 py-4 font-data-value text-[13px]">189 invites</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-positive/10 text-positive font-data-label text-[10px] rounded">92%</span>
+</td>
+<td class="px-6 py-4 font-data-value text-[13px]">3.1 hrs</td>
+<td class="px-6 py-4 text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="trending_flat">trending_flat</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-bold text-[13px]">Link Extraction</td>
+<td class="px-6 py-4 font-data-value text-[13px]">603 urls</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-warning/10 text-warning font-data-label text-[10px] rounded">88%</span>
+</td>
+<td class="px-6 py-4 font-data-value text-[13px]">2.9 hrs</td>
+<td class="px-6 py-4 text-danger"><span class="material-symbols-outlined text-[18px]" data-icon="trending_down">trending_down</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Minimal Footer -->
+<footer class="mt-auto border-t border-border w-full py-stack-md px-margin-page flex justify-between items-center text-secondary">
+<div class="flex items-center gap-4">
+<span class="font-body-bold text-[15px] text-on-surface">Scout</span>
+<span class="font-data-value text-[11px]">Read-only access enabled</span>
+</div>
+<div class="flex gap-6">
+<a class="font-data-value text-[11px] hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="font-data-value text-[11px] hover:text-primary transition-colors" href="#">Privacy</a>
+<span class="font-data-value text-[11px]">© 2024 Scout</span>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button - Supressed on Analytics as per instructions -->
+<script>
+        // Micro-interactions for time range pills
+        const pills = document.querySelectorAll('.flex.bg-surface-muted button');
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                pills.forEach(p => {
+                    p.classList.remove('bg-surface', 'shadow-sm', 'text-on-surface', 'font-bold');
+                    p.classList.add('text-on-surface-variant');
+                });
+                pill.classList.remove('text-on-surface-variant');
+                pill.classList.add('bg-surface', 'shadow-sm', 'text-on-surface', 'font-bold');
+                
+                // Trigger a "loading" state for the charts
+                const charts = document.querySelectorAll('.h-\\[320px\\], .flex-1.flex.flex-col');
+                charts.forEach(c => {
+                    c.style.opacity = '0.5';
+                    setTimeout(() => {
+                        c.style.opacity = '1';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body></html>

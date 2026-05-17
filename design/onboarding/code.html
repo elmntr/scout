@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#882000",
+                    "surface-container": "#f0eee9",
+                    "surface": "#FFFFFF",
+                    "on-secondary-fixed": "#1d1b17",
+                    "on-primary-fixed": "#3b0900",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#b22c00",
+                    "on-surface": "#1b1c19",
+                    "secondary-fixed-dim": "#cbc6bf",
+                    "inverse-primary": "#ffb5a1",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eae8e3",
+                    "secondary": "#615e59",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-secondary-fixed-variant": "#494641",
+                    "primary": "#b22c00",
+                    "on-primary-container": "#581100",
+                    "background": "#fbf9f4",
+                    "surface-container-low": "#f5f3ee",
+                    "on-surface-variant": "#5b413a",
+                    "warning": "#B87020",
+                    "surface-variant": "#e4e2dd",
+                    "border-muted": "#EDE9E3",
+                    "danger": "#C23B3B",
+                    "surface-bright": "#fbf9f4",
+                    "tertiary-container": "#98928d",
+                    "on-background": "#1b1c19",
+                    "outline": "#8f7068",
+                    "secondary-container": "#e5dfd8",
+                    "surface-dim": "#dbdad5",
+                    "border": "#E4E0D8",
+                    "positive": "#2D7A4A",
+                    "secondary-fixed": "#e8e1db",
+                    "accent-hover": "#E84D20",
+                    "accent-light": "#FFF0EB",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#66625d",
+                    "outline-variant": "#e3beb5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "accent-text": "#C73D18",
+                    "primary-container": "#ff5c2e",
+                    "inverse-on-surface": "#f2f1ec",
+                    "surface-muted": "#F0EDE8",
+                    "tertiary": "#625e59",
+                    "cat-work": "#2A4A7A",
+                    "on-tertiary-fixed-variant": "#4a4642",
+                    "primary-fixed": "#ffdbd1",
+                    "on-tertiary-container": "#2f2b27",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#30312e",
+                    "text-ghost": "#CCC8C2",
+                    "cat-promo": "#7A5020",
+                    "on-tertiary": "#ffffff",
+                    "cat-social": "#5A3A7A",
+                    "tertiary-fixed": "#e8e1db",
+                    "primary-fixed-dim": "#ffb5a1",
+                    "on-tertiary-fixed": "#1e1b18",
+                    "cat-finance": "#2A6A4A",
+                    "text-muted": "#B0AAA3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "sidebar-width": "240px",
+                    "content-max-width": "960px",
+                    "margin-page": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["DM Sans"],
+                    "data-label": ["DM Mono"],
+                    "data-metric": ["DM Mono"],
+                    "display-lg": ["DM Sans"],
+                    "page-label": ["DM Sans"],
+                    "body-main": ["DM Sans"],
+                    "headline-sm": ["DM Sans"],
+                    "body-bold": ["DM Sans"],
+                    "data-value": ["DM Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "data-label": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-metric": ["36px", {"lineHeight": "44px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "page-label": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-main": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "data-value": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F7F5F0; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .state-hidden { display: none; }
+        .checklist-item { border-bottom: 1px solid #E4E0D8; }
+        .checklist-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-gutter">
+<!-- Onboarding Container -->
+<main class="w-full max-w-[400px] bg-surface border border-border p-stack-lg shadow-none">
+<!-- Branding Header -->
+<header class="mb-stack-lg">
+<h1 class="font-body-bold text-[22px] text-primary-container tracking-tighter">Scout</h1>
+</header>
+<!-- STATE A: Pre-Connect -->
+<section class="flex flex-col gap-stack-md" id="state-a">
+<div class="space-y-stack-sm">
+<h2 class="font-body-bold text-[22px] text-on-surface leading-tight">Let's get your inbox sorted.</h2>
+<p class="font-body-main text-body-main text-secondary">
+                    Scout connects to Gmail to monitor, label, and respond to your messages so you don't have to.
+                </p>
+</div>
+<button class="w-full h-[48px] bg-primary-container text-white font-body-bold text-body-bold rounded-none hover:bg-accent-hover transition-colors flex items-center justify-center gap-2" onclick="transitionToStateB()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+                Connect Gmail
+            </button>
+<footer class="mt-stack-md">
+<p class="font-data-label text-[12px] text-text-muted text-center">
+                    READ-ONLY ACCESS BY DEFAULT. NO DATA IS SOLD.
+                </p>
+</footer>
+</section>
+<!-- STATE B: Checklist (Hidden by default) -->
+<section class="state-hidden flex flex-col gap-stack-md" id="state-b">
+<div class="flex items-center gap-2 text-positive mb-stack-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-data-value text-data-value">Connected as you@gmail.com</span>
+</div>
+<div class="space-y-stack-sm mb-stack-sm">
+<h2 class="font-body-bold text-[22px] text-on-surface leading-tight">A few quick things while Scout gets ready.</h2>
+</div>
+<!-- Checklist -->
+<div class="border border-border bg-surface">
+<!-- Step 1: Done -->
+<div class="checklist-item p-stack-md flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 bg-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]">check</span>
+</div>
+<span class="font-body-main text-body-main line-through text-text-muted">Gmail connected</span>
+</div>
+</div>
+<!-- Step 2: Telegram -->
+<div class="checklist-item p-stack-md">
+<div class="flex items-center justify-between cursor-pointer" onclick="toggleSection('telegram-form')">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 border border-on-surface"></div>
+<span class="font-body-main text-body-main">Set up Telegram alerts</span>
+</div>
+<span class="material-symbols-outlined text-secondary transition-transform" id="telegram-icon">expand_more</span>
+</div>
+<div class="hidden mt-stack-md space-y-stack-sm" id="telegram-form">
+<label class="block font-data-label text-data-label text-on-surface-variant">TELEGRAM BOT TOKEN</label>
+<input class="w-full bg-surface-muted border-none border-b border-border focus:ring-0 font-data-value text-data-value p-2 placeholder:text-text-ghost" placeholder="123456:ABC-DEF..." type="text"/>
+<p class="font-data-label text-[11px] text-text-muted italic leading-tight">Scout uses this to ping you for high-priority items only.</p>
+</div>
+</div>
+<!-- Step 3: Rules -->
+<div class="checklist-item p-stack-md">
+<div class="flex items-center justify-between cursor-pointer" onclick="toggleSection('rule-builder')">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 border border-on-surface"></div>
+<span class="font-body-main text-body-main">Add your first custom rule</span>
+</div>
+<span class="material-symbols-outlined text-secondary transition-transform" id="rule-icon">expand_more</span>
+</div>
+<div class="hidden mt-stack-md space-y-stack-md bg-background p-stack-sm" id="rule-builder">
+<div class="flex items-center gap-2">
+<span class="font-data-label text-data-label uppercase">If</span>
+<select class="bg-transparent border-none border-b border-border font-data-value text-data-value focus:ring-0 py-0">
+<option>Subject contains</option>
+<option>Sender is</option>
+</select>
+</div>
+<input class="w-full bg-surface-muted border-none border-b border-border focus:ring-0 font-data-value text-data-value p-2" placeholder="'Urgent' or 'Invoice'..." type="text"/>
+<div class="flex items-center gap-2">
+<span class="font-data-label text-data-label uppercase">Then</span>
+<select class="bg-transparent border-none border-b border-border font-data-value text-data-value focus:ring-0 py-0">
+<option>Label: High Priority</option>
+<option>Auto-archive</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full h-[48px] bg-primary-container text-white font-body-bold text-body-bold rounded-none hover:bg-accent-hover transition-colors flex items-center justify-center gap-2 mt-stack-sm">
+                Start scouting →
+            </button>
+</section>
+</main>
+<script>
+        function transitionToStateB() {
+            const stateA = document.getElementById('state-a');
+            const stateB = document.getElementById('state-b');
+            
+            stateA.classList.add('state-hidden');
+            stateB.classList.remove('state-hidden');
+            
+            // Trigger a little pulse effect on transition
+            stateB.style.opacity = 0;
+            let opacity = 0;
+            const interval = setInterval(() => {
+                if (opacity >= 1) clearInterval(interval);
+                stateB.style.opacity = opacity;
+                opacity += 0.1;
+            }, 30);
+        }
+
+        function toggleSection(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(id.replace('-form', '-icon').replace('-builder', '-icon'));
+            
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                el.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scout - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for editorial feel */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #fbf9f4; }
+        ::-webkit-scrollbar-thumb { background: #E4E0D8; border-radius: 2px; }
+        
+        .rule-row:hover .rule-actions { opacity: 1; }
+        .rule-actions { opacity: 0; transition: opacity 0.2s ease; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#882000",
+                      "surface-container": "#f0eee9",
+                      "surface": "#FFFFFF",
+                      "on-secondary-fixed": "#1d1b17",
+                      "on-primary-fixed": "#3b0900",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#b22c00",
+                      "on-surface": "#1b1c19",
+                      "secondary-fixed-dim": "#cbc6bf",
+                      "inverse-primary": "#ffb5a1",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#eae8e3",
+                      "secondary": "#615e59",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-secondary-fixed-variant": "#494641",
+                      "primary": "#b22c00",
+                      "on-primary-container": "#581100",
+                      "background": "#fbf9f4",
+                      "surface-container-low": "#f5f3ee",
+                      "on-surface-variant": "#5b413a",
+                      "warning": "#B87020",
+                      "surface-variant": "#e4e2dd",
+                      "border-muted": "#EDE9E3",
+                      "danger": "#C23B3B",
+                      "surface-bright": "#fbf9f4",
+                      "tertiary-container": "#98928d",
+                      "on-background": "#1b1c19",
+                      "outline": "#8f7068",
+                      "secondary-container": "#e5dfd8",
+                      "surface-dim": "#dbdad5",
+                      "border": "#E4E0D8",
+                      "positive": "#2D7A4A",
+                      "secondary-fixed": "#e8e1db",
+                      "accent-hover": "#E84D20",
+                      "tertiary-fixed-dim": "#ccc5bf",
+                      "accent-light": "#FFF0EB",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#66625d",
+                      "outline-variant": "#e3beb5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "accent-text": "#C73D18",
+                      "primary-container": "#ff5c2e",
+                      "inverse-on-surface": "#f2f1ec",
+                      "surface-muted": "#F0EDE8",
+                      "tertiary": "#625e59",
+                      "cat-work": "#2A4A7A",
+                      "on-tertiary-fixed-variant": "#4a4642",
+                      "primary-fixed": "#ffdbd1",
+                      "on-tertiary-container": "#2f2b27",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#30312e",
+                      "text-ghost": "#CCC8C2",
+                      "cat-promo": "#7A5020",
+                      "on-tertiary": "#ffffff",
+                      "cat-social": "#5A3A7A",
+                      "tertiary-fixed": "#e8e1db",
+                      "primary-fixed-dim": "#ffb5a1",
+                      "on-tertiary-fixed": "#1e1b18",
+                      "cat-finance": "#2A6A4A",
+                      "text-muted": "#B0AAA3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "sidebar-width": "240px",
+                      "content-max-width": "960px",
+                      "margin-page": "40px"
+              },
+              "fontFamily": {
+                      "headline-md": ["DM Sans"],
+                      "data-label": ["DM Mono"],
+                      "data-metric": ["DM Mono"],
+                      "display-lg": ["DM Sans"],
+                      "page-label": ["DM Sans"],
+                      "body-main": ["DM Sans"],
+                      "headline-sm": ["DM Sans"],
+                      "body-bold": ["DM Sans"],
+                      "data-value": ["DM Mono"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "data-label": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "data-metric": ["36px", {"lineHeight": "44px", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "page-label": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "body-main": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "body-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "data-value": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-main antialiased min-h-screen">
+<!-- Fixed Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] flex flex-col justify-between py-margin-page bg-background border-r border-border z-50">
+<div>
+<!-- Sidebar Header -->
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">spool</span>
+</div>
+<div>
+<h1 class="font-body-bold text-[15px] text-on-surface">Scout</h1>
+<p class="font-data-value text-data-value text-text-muted text-[10px]">Automation Assistant</p>
+</div>
+</div>
+<!-- Sidebar Navigation -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-secondary hover:bg-surface-container-high transition-colors font-body-main" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-secondary hover:bg-surface-container-high transition-colors font-body-main" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span>Log</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-secondary hover:bg-surface-container-high transition-colors font-body-main" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 border-l-2 border-primary text-on-surface font-body-bold bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-6">
+<div class="flex items-center gap-2 text-secondary font-data-value text-data-value">
+<span class="material-symbols-outlined text-positive text-sm" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="truncate">Running: user@email.com</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-[240px] min-h-screen">
+<div class="max-w-[960px] mx-auto px-margin-page pt-margin-page pb-20">
+<!-- Page Header -->
+<header class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md mb-stack-md text-on-surface">Settings</h2>
+<!-- Secondary Nav / Tabs -->
+<nav class="flex gap-8 border-b border-border">
+<button class="pb-3 text-secondary hover:text-on-surface transition-colors font-page-label text-page-label tracking-widest uppercase">Connection</button>
+<button class="pb-3 border-b-2 border-primary-container text-on-surface font-page-label text-page-label tracking-widest uppercase">Rules</button>
+<button class="pb-3 text-secondary hover:text-on-surface transition-colors font-page-label text-page-label tracking-widest uppercase">Alerts &amp; Schedule</button>
+</nav>
+</header>
+<!-- Rules Content Section -->
+<section class="space-y-stack-lg">
+<!-- Connection Section -->
+<div>
+<div class="flex items-center gap-4 mb-stack-md">
+<span class="font-page-label text-page-label text-text-muted uppercase tracking-widest">Active Connection</span>
+<div class="flex-1 h-[1px] bg-border"></div>
+</div>
+<div class="grid grid-cols-2 gap-x-12 gap-y-8 bg-surface p-8 border border-border">
+<div class="space-y-1">
+<label class="block font-page-label text-[11px] text-text-muted uppercase tracking-wider">Provider</label>
+<input class="w-full bg-surface-muted border-0 border-b border-border font-data-value text-data-value py-2 focus:ring-0 focus:border-primary cursor-default" readonly="" type="text" value="Google Workspace Business"/>
+</div>
+<div class="space-y-1">
+<label class="block font-page-label text-[11px] text-text-muted uppercase tracking-wider">Account ID</label>
+<input class="w-full bg-surface-muted border-0 border-b border-border font-data-value text-data-value py-2 focus:ring-0 focus:border-primary cursor-default" readonly="" type="text" value="id_77492_alpha_scout"/>
+</div>
+<div class="space-y-1">
+<label class="block font-page-label text-[11px] text-text-muted uppercase tracking-wider">Last Sync</label>
+<input class="w-full bg-surface-muted border-0 border-b border-border font-data-value text-data-value py-2 focus:ring-0 focus:border-primary cursor-default" readonly="" type="text" value="2023-11-24 14:32:01 UTC"/>
+</div>
+<div class="space-y-1">
+<label class="block font-page-label text-[11px] text-text-muted uppercase tracking-wider">Status</label>
+<div class="flex items-center gap-2 py-2 border-b border-border">
+<span class="w-2 h-2 rounded-full bg-positive"></span>
+<span class="font-data-value text-data-value">Synchronized</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Automation Rules Section -->
+<div>
+<div class="flex items-center gap-4 mb-stack-md">
+<span class="font-page-label text-page-label text-text-muted uppercase tracking-widest">Automation Logic</span>
+<div class="flex-1 h-[1px] bg-border"></div>
+</div>
+<div class="bg-surface border border-border divide-y divide-border">
+<!-- Rule Row 1 -->
+<div class="rule-row flex items-center justify-between p-6 hover:bg-background transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-text-muted cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="font-data-value text-data-value flex items-center gap-2">
+<span class="text-text-muted">If</span>
+<span class="text-primary-container font-medium">[category:invoice]</span>
+<span class="text-on-surface">[urgency:high]</span>
+<span class="text-text-muted">→</span>
+<span class="text-on-surface">[action:forward]</span>
+<span class="text-cat-work">[param:accounting@firm.com]</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="rule-actions flex items-center gap-4">
+<button class="text-secondary hover:text-on-surface flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                    </button>
+<button class="text-danger hover:opacity-80 flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span> Delete
+                                    </button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-none peer peer-checked:after:translate-x-full peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-none after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+</div>
+<!-- Rule Row 2 -->
+<div class="rule-row flex items-center justify-between p-6 hover:bg-background transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-text-muted cursor-grab">drag_indicator</span>
+<div class="font-data-value text-data-value flex items-center gap-2">
+<span class="text-text-muted">If</span>
+<span class="text-primary-container font-medium">[sender:amazon.com]</span>
+<span class="text-on-surface">[subject:shipped]</span>
+<span class="text-text-muted">→</span>
+<span class="text-on-surface">[action:archive]</span>
+<span class="text-cat-promo">[param:immediate]</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="rule-actions flex items-center gap-4">
+<button class="text-secondary hover:text-on-surface flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                    </button>
+<button class="text-danger hover:opacity-80 flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span> Delete
+                                    </button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-none peer peer-checked:after:translate-x-full peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-none after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+</div>
+<!-- Rule Row 3 (Inactive) -->
+<div class="rule-row flex items-center justify-between p-6 hover:bg-background transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-text-muted cursor-grab">drag_indicator</span>
+<div class="font-data-value text-data-value flex items-center gap-2 opacity-50">
+<span class="text-text-muted">If</span>
+<span class="text-on-surface">[content:newsletter]</span>
+<span class="text-on-surface">[day:weekend]</span>
+<span class="text-text-muted">→</span>
+<span class="text-on-surface">[action:digest]</span>
+<span class="text-cat-social">[param:monday_morning]</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="rule-actions flex items-center gap-4">
+<button class="text-secondary hover:text-on-surface flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                    </button>
+<button class="text-danger hover:opacity-80 flex items-center gap-1 font-data-value text-xs transition-colors">
+<span class="material-symbols-outlined text-sm">delete</span> Delete
+                                    </button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-none peer peer-checked:after:translate-x-full peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-none after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-6">
+<button class="group flex items-center gap-2 text-on-surface hover:text-primary transition-colors font-body-bold">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_circle</span>
+<span>Add rule</span>
+</button>
+</div>
+</div>
+<!-- System Image / Editorial Break -->
+<div class="relative w-full h-[200px] border border-border overflow-hidden">
+<img alt="Abstract architectural composition" class="w-full h-full object-cover filter grayscale opacity-40 brightness-110" data-alt="A sophisticated architectural shot of a minimalist concrete structure with sharp geometric shadows. The lighting is bright and airy, typical of high-end editorial photography. The image uses a clean palette of whites, grays, and warm beige, reflecting a professional and organized digital desk environment. The overall mood is serene, structural, and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYm4r2kbV6Tn7CuWSvsoVZ9C18WN_Vk4Ka4eQJ0rgTSI3CppfmxoOx9DN9rrKrTC4-LPfbYGiRv24UEQqrGv_pKhK9dHGVtFArx5Q6ZPwmt5nlGyugBTtmLsK2fTILexYnpIam38o_R1vU-vAez_kecGAOEWhNh2nFy-BCqQikdFHLHcNIC0WSVjHXIc5rdPyEvSuGujpiq7snLmOeNZaWx22a6eYkVQrgIAHshoIhDunEukFMhfZy9a95rXm9el5IsJA44XU00Wap"/>
+<div class="absolute inset-0 flex flex-col justify-center px-12 bg-gradient-to-r from-background/80 to-transparent">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Automate with intent.</h3>
+<p class="font-body-main text-secondary max-w-[400px]">Scout rules follow strict logical structures to ensure your inbox remains a place of production, not distraction.</p>
+</div>
+</div>
+</section>
+<!-- Bottom Action Footer -->
+<footer class="mt-stack-lg pt-stack-md border-t border-border flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 bg-primary text-white font-body-bold text-sm rounded-sm hover:bg-accent-hover transition-colors">
+                        Save Changes
+                    </button>
+<button class="px-6 py-2 border border-on-surface text-on-surface font-body-bold text-sm rounded-sm hover:bg-surface-container-low transition-colors">
+                        Discard
+                    </button>
+</div>
+<div class="flex items-center gap-2 text-text-muted font-data-value text-[11px]">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span>Read-only access enabled for child rules</span>
+</div>
+</footer>
+</div>
+</main>
+<!-- Global Floating Help -->
+<div class="fixed bottom-margin-page right-margin-page">
+<button class="w-12 h-12 bg-on-surface text-white flex items-center justify-center rounded-none shadow-xl hover:bg-primary transition-colors group">
+<span class="material-symbols-outlined">help_center</span>
+</button>
+</div>
+<script>
+        // Micro-interactions for toggles and UI
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const row = this.closest('.rule-row');
+                const logicText = row.querySelector('.font-data-value');
+                if (this.checked) {
+                    logicText.classList.remove('opacity-50');
+                } else {
+                    logicText.classList.add('opacity-50');
+                }
+            });
+        });
+
+        // Tab Switching Simulation
+        const tabButtons = document.querySelectorAll('nav button');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.classList.remove('border-b-2', 'border-primary-container', 'text-on-surface');
+                    b.classList.add('text-secondary');
+                });
+                btn.classList.add('border-b-2', 'border-primary-container', 'text-on-surface');
+                btn.classList.remove('text-secondary');
+            });
+        });
+    </script>
+</body></html>

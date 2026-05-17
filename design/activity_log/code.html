@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scout - Activity Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#882000",
+                    "surface-container": "#f0eee9",
+                    "surface": "#FFFFFF",
+                    "on-secondary-fixed": "#1d1b17",
+                    "on-primary-fixed": "#3b0900",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#b22c00",
+                    "on-surface": "#1b1c19",
+                    "secondary-fixed-dim": "#cbc6bf",
+                    "inverse-primary": "#ffb5a1",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eae8e3",
+                    "secondary": "#615e59",
+                    "surface-container-highest": "#e4e2dd",
+                    "on-secondary-fixed-variant": "#494641",
+                    "primary": "#b22c00",
+                    "on-primary-container": "#581100",
+                    "background": "#fbf9f4",
+                    "surface-container-low": "#f5f3ee",
+                    "on-surface-variant": "#5b413a",
+                    "warning": "#B87020",
+                    "surface-variant": "#e4e2dd",
+                    "border-muted": "#EDE9E3",
+                    "danger": "#C23B3B",
+                    "surface-bright": "#fbf9f4",
+                    "tertiary-container": "#98928d",
+                    "on-background": "#1b1c19",
+                    "outline": "#8f7068",
+                    "secondary-container": "#e5dfd8",
+                    "surface-dim": "#dbdad5",
+                    "border": "#E4E0D8",
+                    "positive": "#2D7A4A",
+                    "secondary-fixed": "#e8e1db",
+                    "accent-hover": "#E84D20",
+                    "tertiary-fixed-dim": "#ccc5bf",
+                    "accent-light": "#FFF0EB",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#66625d",
+                    "outline-variant": "#e3beb5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "accent-text": "#C73D18",
+                    "primary-container": "#ff5c2e",
+                    "inverse-on-surface": "#f2f1ec",
+                    "surface-muted": "#F0EDE8",
+                    "tertiary": "#625e59",
+                    "cat-work": "#2A4A7A",
+                    "on-tertiary-fixed-variant": "#4a4642",
+                    "primary-fixed": "#ffdbd1",
+                    "on-tertiary-container": "#2f2b27",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#30312e",
+                    "text-ghost": "#CCC8C2",
+                    "cat-promo": "#7A5020",
+                    "on-tertiary": "#ffffff",
+                    "cat-social": "#5A3A7A",
+                    "tertiary-fixed": "#e8e1db",
+                    "primary-fixed-dim": "#ffb5a1",
+                    "on-tertiary-fixed": "#1e1b18",
+                    "cat-finance": "#2A6A4A",
+                    "text-muted": "#B0AAA3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "sidebar-width": "240px",
+                    "content-max-width": "960px",
+                    "margin-page": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["DM Sans"],
+                    "data-label": ["DM Mono"],
+                    "data-metric": ["DM Mono"],
+                    "display-lg": ["DM Sans"],
+                    "page-label": ["DM Sans"],
+                    "body-main": ["DM Sans"],
+                    "headline-sm": ["DM Sans"],
+                    "body-bold": ["DM Sans"],
+                    "data-value": ["DM Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "data-label": ["11px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "data-metric": ["36px", {"lineHeight": "44px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "page-label": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-main": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "data-value": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f4;
+            color: #1b1c19;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Table Height and Borders */
+        .log-table tr {
+            height: 44px;
+            border-bottom: 1px solid #EDE9E3;
+        }
+        .log-table th {
+            text-align: left;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #B0AAA3;
+            padding: 0 16px;
+        }
+        .log-table td {
+            padding: 0 16px;
+            white-space: nowrap;
+        }
+        .error-row {
+            background-color: #FFF5F5 !important;
+            color: #C23B3B !important;
+        }
+        .alerted-row {
+            background-color: #FFF8F6 !important;
+            color: #FF5C2E !important;
+        }
+    </style>
+</head>
+<body class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-border dark:border-outline bg-background flex flex-col justify-between py-margin-page h-screen">
+<div>
+<div class="px-gutter mb-stack-lg flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">spool</span>
+</div>
+<div>
+<h1 class="font-body-bold text-[15px] text-on-surface">Scout</h1>
+<p class="font-data-value text-data-value text-secondary">Automation Assistant</p>
+</div>
+</div>
+<nav class="flex flex-col">
+<a class="text-secondary font-body-main px-gutter py-3 hover:bg-surface-container-high transition-colors flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="border-l-2 border-primary text-on-surface font-body-bold bg-surface-container-low px-[22px] py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                    Log
+                </a>
+<a class="text-secondary font-body-main px-gutter py-3 hover:bg-surface-container-high transition-colors flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+<a class="text-secondary font-body-main px-gutter py-3 hover:bg-surface-container-high transition-colors flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+</div>
+<div class="px-gutter">
+<div class="flex items-center gap-2 text-secondary font-data-value text-data-value">
+<span class="material-symbols-outlined text-positive text-[14px]" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                Running: user@email.com
+            </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] flex-1 min-h-screen">
+<!-- Top Header Bar -->
+<header class="sticky top-0 w-full bg-surface flex justify-between items-center px-margin-page h-16 w-full z-10">
+<span class="font-page-label text-page-label text-on-surface uppercase tracking-widest">Activity Log</span>
+<button class="bg-primary text-white font-page-label text-page-label px-4 py-2 rounded-[4px] hover:opacity-80 transition-opacity uppercase">
+                Try Scout Free
+            </button>
+</header>
+<div class="max-w-[960px] mx-auto py-margin-page px-margin-page">
+<!-- Log Header -->
+<div class="mb-stack-lg">
+<span class="font-page-label text-[11px] text-text-muted uppercase tracking-widest mb-2 block">LOG</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">System History</h2>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-4 gap-gutter mb-stack-lg">
+<div class="border-l border-border pl-4">
+<span class="font-data-label text-data-label text-text-muted uppercase block">Fetched</span>
+<span class="font-data-value text-[24px] text-on-surface">1,429</span>
+</div>
+<div class="border-l border-border pl-4">
+<span class="font-data-label text-data-label text-text-muted uppercase block">Labeled</span>
+<span class="font-data-value text-[24px] text-on-surface">842</span>
+</div>
+<div class="border-l border-border pl-4">
+<span class="font-data-label text-data-label text-text-muted uppercase block">Alerted</span>
+<span class="font-data-value text-[24px] text-primary">12</span>
+</div>
+<div class="border-l border-border pl-4">
+<span class="font-data-label text-data-label text-text-muted uppercase block">Errors</span>
+<span class="font-data-value text-[24px] text-danger">3</span>
+</div>
+</div>
+<!-- Table Section -->
+<div class="w-full overflow-x-auto">
+<table class="w-full log-table border-collapse">
+<thead>
+<tr>
+<th>Time</th>
+<th>Type</th>
+<th>Subject</th>
+<th>Sender</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody class="font-data-value text-data-value">
+<!-- Fetched -->
+<tr>
+<td>09:42:12</td>
+<td class="font-bold">FETCHED</td>
+<td>Project Roadmap Q4</td>
+<td>sarah.j@techcorp.com</td>
+<td>PARSED_OK</td>
+</tr>
+<!-- Alerted -->
+<tr class="alerted-row">
+<td>09:40:05</td>
+<td class="font-bold">ALERTED</td>
+<td>Urgent: Server Downtime</td>
+<td>ops-monitor@cloud.net</td>
+<td>SMS_SENT</td>
+</tr>
+<!-- Labeled -->
+<tr>
+<td>09:38:44</td>
+<td class="font-bold">LABELED</td>
+<td>Weekly Newsletter</td>
+<td>newsletter@substack.com</td>
+<td>CAT_PROMO</td>
+</tr>
+<!-- Error -->
+<tr class="error-row">
+<td>09:35:10</td>
+<td class="font-bold">ERROR</td>
+<td>Invoice #88291</td>
+<td>billing@services.io</td>
+<td>AUTH_FAILED</td>
+</tr>
+<!-- Skipped -->
+<tr>
+<td>09:30:22</td>
+<td class="font-bold">SKIPPED</td>
+<td>Out of Office: Mike</td>
+<td>mike.r@internal.com</td>
+<td>RULE_IGNORE</td>
+</tr>
+<!-- Fetched -->
+<tr>
+<td>09:28:15</td>
+<td class="font-bold">FETCHED</td>
+<td>Meeting Invite: Standup</td>
+<td>calendar@google.com</td>
+<td>PARSED_OK</td>
+</tr>
+<!-- Labeled -->
+<tr>
+<td>09:25:50</td>
+<td class="font-bold">LABELED</td>
+<td>Stock Alert: AAPL</td>
+<td>broker@trade.com</td>
+<td>CAT_FINANCE</td>
+</tr>
+<!-- Error -->
+<tr class="error-row">
+<td>09:20:01</td>
+<td class="font-bold">ERROR</td>
+<td>System Sync Request</td>
+<td>root@localhost</td>
+<td>TIMEOUT_60S</td>
+</tr>
+<!-- Fetched -->
+<tr>
+<td>09:15:33</td>
+<td class="font-bold">FETCHED</td>
+<td>New Message from Client</td>
+<td>client-portal@crm.com</td>
+<td>PARSED_OK</td>
+</tr>
+<!-- Alerted -->
+<tr class="alerted-row">
+<td>09:12:10</td>
+<td class="font-bold">ALERTED</td>
+<td>Security Warning: New Login</td>
+<td>security@account.com</td>
+<td>EMAIL_PUSH</td>
+</tr>
+<!-- Labeled -->
+<tr>
+<td>09:05:44</td>
+<td class="font-bold">LABELED</td>
+<td>Lunch Order Confirmation</td>
+<td>support@delivery.io</td>
+<td>CAT_SOCIAL</td>
+</tr>
+<!-- Skipped -->
+<tr>
+<td>09:01:22</td>
+<td class="font-bold">SKIPPED</td>
+<td>Verification Code</td>
+<td>noreply@bank.com</td>
+<td>USER_HANDOFF</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Pagination Placeholder -->
+<div class="mt-stack-lg flex justify-between items-center text-data-label text-text-muted">
+<span>Showing 1-12 of 1,429 entries</span>
+<div class="flex gap-4">
+<button class="hover:text-primary transition-colors">PREVIOUS</button>
+<button class="text-on-surface font-bold">1</button>
+<button class="hover:text-primary transition-colors">2</button>
+<button class="hover:text-primary transition-colors">3</button>
+<button class="hover:text-primary transition-colors">NEXT</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-border flex justify-between items-center px-margin-page py-stack-md w-full bg-background mt-auto">
+<span class="font-body-bold text-[15px] text-on-surface">Scout</span>
+<div class="flex gap-gutter items-center">
+<span class="font-data-value text-data-value text-text-muted">Read-only access enabled</span>
+<a class="font-data-value text-data-value text-text-muted hover:text-primary transition-colors uppercase tracking-widest" href="#">Privacy</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for sidebar links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                if(!link.classList.contains('bg-surface-container-low')) {
+                    link.style.paddingLeft = '28px';
+                }
+            });
+            link.addEventListener('mouseleave', () => {
+                if(!link.classList.contains('bg-surface-container-low')) {
+                    link.style.paddingLeft = '24px';
+                }
+            });
+        });
+
+        // Atmospheric effect: Subtle date header appearing on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+                header.style.borderBottom = '1px solid #E4E0D8';
+            } else {
+                header.classList.remove('shadow-sm');
+                header.style.borderBottom = 'none';
+            }
+        });
+    </script>
+</body></html>
