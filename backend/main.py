@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 from .config import settings
-from .routers import auth
+from .routers import auth, accounts
 from loguru import logger
 
 app = FastAPI(title="Scout API", version="0.1.0")
@@ -12,6 +12,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(accounts.router)
 
 @app.get("/health")
 async def health_check():
