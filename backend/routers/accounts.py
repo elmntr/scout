@@ -10,7 +10,7 @@ from google.auth.transport import requests as google_requests
 from ..config import settings
 from ..firestore import user_ref, account_ref, db
 from ..services.token_crypto import encrypt_token
-from ..dependencies import get_current_user
+from ..dependencies import get_current_user, limiter
 from ..schemas.account import AccountResponse, AccountUpdate
 
 router = APIRouter(prefix="/accounts", tags=["accounts"])
@@ -19,7 +19,8 @@ router = APIRouter(prefix="/accounts", tags=["accounts"])
 from .auth import SCOPES, get_flow
 
 @router.get("", response_model=list[AccountResponse])
-async def list_accounts(current_user: dict = Depends(get_current_user)):
+@limiter.limit("60/minute")
+async def list_accounts(request: Request, current_user: dict = Depends(get_current_user)):
     """List all connected Gmail accounts for the user."""
     user_id = current_user["user_id"]
     accounts_stream = db.collection("users").document(user_id).collection("accounts").stream()
@@ -32,6 +33,7 @@ async def list_accounts(current_user: dict = Depends(get_current_user)):
 
 @router.get("/connect")
 @router.post("/connect")
+@limiter.limit("10/minute")
 async def connect_account(request: Request, current_user: dict = Depends(get_current_user)):
     """Initiate OAuth flow to connect an additional Gmail account."""
     user_id = current_user["user_id"]
@@ -59,6 +61,7 @@ async def connect_account(request: Request, current_user: dict = Depends(get_cur
     return {"authorization_url": authorization_url}
 
 @router.get("/connect/callback")
+@limiter.limit("10/minute")
 async def connect_callback(request: Request, code: str, state: str = None):
     """Handle OAuth callback for additional account connection."""
     if state != request.session.get("oauth_state"):
@@ -134,7 +137,8 @@ async def connect_callback(request: Request, code: str, state: str = None):
     return RedirectResponse(url="/settings?tab=accounts")
 
 @router.patch("/{account_id}", response_model=AccountResponse)
-async def update_account(account_id: str, data: AccountUpdate, current_user: dict = Depends(get_current_user)):
+@limiter.limit("60/minute")
+async def update_account(request: Request, account_id: str, data: AccountUpdate, current_user: dict = Depends(get_current_user)):
     """Update account settings."""
     user_id = current_user["user_id"]
     acc_ref = account_ref(user_id, account_id)
@@ -151,7 +155,8 @@ async def update_account(account_id: str, data: AccountUpdate, current_user: dic
     return updated_doc.to_dict()
 
 @router.delete("/{account_id}")
-async def delete_account(account_id: str, current_user: dict = Depends(get_current_user)):
+@limiter.limit("10/minute")
+async def delete_account(request: Request, account_id: str, current_user: dict = Depends(get_current_user)):
     """Disconnect account and delete all associated data."""
     user_id = current_user["user_id"]
     acc_ref = account_ref(user_id, account_id)
