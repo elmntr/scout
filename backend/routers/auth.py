@@ -10,7 +10,7 @@ from google.auth.transport import requests
 from ..config import settings
 from ..firestore import user_ref, account_ref, settings_ref, db
 from ..services.token_crypto import encrypt_token
-from ..dependencies import create_access_token, get_current_user
+from ..dependencies import create_access_token, get_current_user, limiter
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -39,6 +39,7 @@ def get_flow(redirect_uri: str = None):
     return flow
 
 @router.get("/login")
+@limiter.limit(settings.rate_limit_auth)
 async def login(request: Request):
     """Initiate Google OAuth2 login flow."""
     flow = get_flow()
@@ -54,6 +55,7 @@ async def login(request: Request):
     return RedirectResponse(authorization_url)
 
 @router.get("/callback")
+@limiter.limit(settings.rate_limit_auth)
 async def callback(request: Request, response: Response, code: str, state: str = None):
     """Handle Google OAuth2 callback."""
     if state != request.session.get("oauth_state"):
@@ -150,8 +152,9 @@ async def callback(request: Request, response: Response, code: str, state: str =
     # Issue session JWT
     session_token = create_access_token({"sub": user_id})
     
-    # Redirect to dashboard with cookie
-    response = RedirectResponse(url="/dashboard")
+    # Redirect to dashboard (on frontend) with cookie
+    frontend_url = settings.allowed_origins.split(",")[0]
+    response = RedirectResponse(url=f"{frontend_url}/dashboard")
     response.set_cookie(
         key="scout_session",
         value=session_token,

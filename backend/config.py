@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     token_encryption_key: SecretStr = Field(default=SecretStr(""))
     
     gemini_api_key: SecretStr = Field(default=SecretStr(""))
-    gemini_model: str = "gemini-1.5-flash"
+    gemini_model: str = "gemini-2.5-flash"
     
     telegram_bot_token: SecretStr | None = None
     telegram_chat_id: str | None = None
